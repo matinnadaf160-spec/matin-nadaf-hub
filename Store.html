@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Notes & E-Book Store</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #111827; color: #f9fafb; margin: 0; }
+        header { background: #1f2937; padding: 30px 20px; text-align: center; border-bottom: 2px solid #10b981; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .item { background: #1f2937; padding: 25px; border-radius: 12px; border: 1px solid #374151; }
+        .item h3 { color: #10b981; margin-top: 0; }
+        .price { font-size: 1.5rem; font-weight: bold; margin: 15px 0; }
+        .btn { width: 100%; padding: 12px; background: #10b981; color: #111827; border: none; border-radius: 6px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+        .modal-content { background: white; color: #111; padding: 25px; border-radius: 12px; max-width: 380px; width: 90%; text-align: center; }
+        .upi-box { background: #f3f4f6; padding: 10px; border-radius: 6px; font-weight: bold; margin: 10px 0; border: 1px dashed #6b7280; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 डिजिटल नोट्स और ई-बुक स्टोर</h1>
+    <p>तुरंत PDF डाउनलोड करें — सरल भाषा और सटीक जानकारी</p>
+</header>
+
+<div class="container">
+    <div class="item">
+        <h3>💻 HTML, CSS & Python हैंडबुक (PDF)</h3>
+        <p>मोबाइल से कोडिंग सीखने वालों के लिए आसान हिंदी-इंग्लिश नोट्स।</p>
+        <div class="price">₹49 मात्र</div>
+        <button class="btn" onclick="openPay('HTML & Python PDF', '49')">अभी खरीदें (UPI)</button>
+    </div>
+
+    <div class="item">
+        <h3>📝 MPSC / परीक्षा ग्रामर शॉर्ट नोट्स</h3>
+        <p>अंग्रेजी ग्रामर और सामान्य ज्ञान के महत्वपूर्ण प्रश्न-उत्तर।</p>
+        <div class="price">₹29 मात्र</div>
+        <button class="btn" onclick="openPay('Exam Grammar Notes', '29')">अभी खरीदें (UPI)</button>
+    </div>
+
+    <div class="item">
+        <h3>✍️ चुनिंदा हिंदी शायरी कलेक्शन (E-Book)</h3>
+        <p>दिल को छू लेने वाली ओरिजिनल शायरी और ग़ज़लों की डिजिटल किताब।</p>
+        <div class="price">₹39 मात्र</div>
+        <button class="btn" onclick="openPay('Hindi Shayari E-Book', '39')">अभी खरीदें (UPI)</button>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal" id="payModal">
+    <div class="modal-content">
+        <h3 id="prodTitle">प्रोडक्ट का नाम</h3>
+        <p>नीचे दी गई UPI ID पर <strong id="prodPrice">₹0</strong> का पेमेंट करें:</p>
+        <div class="upi-box" id="myUpi">yourname@okaxis</div>
+        <p style="font-size:0.9rem; color:#4b5563;">पेमेंट करने के बाद नीचे बटन दबाकर WhatsApp पर स्क्रीनशॉट भेजें, आपको तुरंत PDF मिल जाएगी।</p>
+        <button class="btn" style="background:#16a34a; color:white; margin-bottom:10px;" onclick="confirmWhatsApp()">स्क्रीनशॉट भेजें (WhatsApp)</button>
+        <button onclick="document.getElementById('payModal').style.display='none'" style="background:none; border:none; color:#6b7280; cursor:pointer;">बंद करें</button>
+    </div>
+</div>
+
+<script>
+    const WHATSAPP_NO = "919999999999"; // अपना नंबर डालें
+    let selectedProduct = "";
+    let selectedAmount = "";
+
+    function openPay(title, price) {
+        selectedProduct = title;
+        selectedAmount = price;
+        document.getElementById('prodTitle').innerText = title;
+        document.getElementById('prodPrice').innerText = "₹" + price;
+        document.getElementById('payModal').style.display = 'flex';
+    }
+
+    function confirmWhatsApp() {
+        const msg = `नमस्ते! मैंने *${selectedProduct}* के लिए *₹${selectedAmount}* का UPI पेमेंट कर दिया है। कृपया मुझे PDF भेजें।`;
+        window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
