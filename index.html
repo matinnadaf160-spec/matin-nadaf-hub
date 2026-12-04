@@ -1,237 +1,292 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matin Nadaf | Mobile Repair, Coaching & Tech Services</title>
-    <style>
-        :root {
-            --primary: #0f172a;
-            --accent: #2563eb;
-            --gold: #f59e0b;
-            --light: #f8fafc;
-            --whatsapp: #16a34a;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background: var(--light); color: #1e293b; line-height: 1.6; }
-        
-        /* Navigation Menu */
-        nav {
-            background: #020617;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            border-bottom: 1px solid #1e293b;
-        }
-        nav a {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
-            transition: background 0.2s;
-        }
-        nav a:hover, nav a.active { background: var(--accent); color: white; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Books & Study Store | Matin Nadaf</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #dce6f7;
+    }
+    nav {
+      background: #1a252f;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .book-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 5px solid #2a5298;
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .book-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #1a252f;
+    }
+    .price-badge {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .book-meta {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .book-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+    .buy-btn {
+      display: inline-block;
+      background-color: #28a745;
+      color: #ffffff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .buy-btn:hover {
+      background-color: #218838;
+    }
 
-        /* Header & Hero */
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: white;
-            padding: 55px 20px;
-            text-align: center;
-            border-bottom: 4px solid var(--gold);
-        }
-        .badge {
-            background: rgba(245, 158, 11, 0.2);
-            color: var(--gold);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 15px;
-            border: 1px solid var(--gold);
-        }
-        header h1 { font-size: 2.5rem; margin-bottom: 10px; letter-spacing: 1px; }
-        header p { font-size: 1.1rem; color: #cbd5e1; max-width: 600px; margin: 0 auto 25px; }
-        .cta-btn {
-            background: var(--whatsapp);
-            color: white;
-            padding: 14px 28px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            display: inline-block;
-            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
-            transition: transform 0.2s;
-        }
-        .cta-btn:hover { transform: translateY(-2px); }
-
-        /* Container */
-        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 30px; color: var(--primary); }
-        
-        /* Services Grid */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            border-top: 4px solid var(--accent);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--primary); }
-        .price-tag { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin: 10px 0; }
-        .card ul { list-style: none; margin-bottom: 20px; }
-        .card ul li { padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
-        .card ul li::before { content: "✔ "; color: var(--whatsapp); font-weight: bold; }
-        
-        .book-btn {
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 12px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            display: block;
-            cursor: pointer;
-            border: none;
-            width: 100%;
-            font-size: 1rem;
-        }
-        .book-btn:hover { background: var(--accent); }
-
-        /* Booking Form */
-        .booking-box {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            margin-top: 50px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;
-        }
-
-        footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 25px; margin-top: 60px; }
-    </style>
+    /* Payment Modal (QR Popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.65);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 14px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #666;
+      font-weight: bold;
+    }
+    .qr-img {
+      width: 200px;
+      height: 200px;
+      margin: 10px auto;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .upi-box {
+      background: #f1f3f5;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #1a252f;
+    }
+    .upi-app-btn {
+      display: block;
+      background: #1a73e8;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .utr-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .whatsapp-btn {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #666;
+      margin-top: 30px;
+    }
+  </style>
 </head>
 <body>
 
-<nav>
-    <a href="index.html" class="active">🏠 Home (Services)</a>
-    <a href="tools.html">🛠️ Free Tools</a>
-    <a href="deals.html">🔥 Tech Deals</a>
-    <a href="store.html">📚 PDF Store</a>
-</nav>
+  <header>
+    <h1>Digital E-Books &amp; Notes Store</h1>
+    <p>Coding, Study Material aur Useful PDFs — Matin Nadaf</p>
+  </header>
 
-<header>
-    <div class="badge">✨ Trusted Local & Digital Services</div>
-    <h1>MATIN NADAF</h1>
-    <p>सर्टिफाइड मोबाइल रिपेयरिंग, होम ट्यूशन/कोचिंग और प्रोफेशनल वेबसाइट डिज़ाइनिंग — अब एक ही जगह!</p>
-    <a href="#booking" class="cta-btn">अभी सर्विस बुक करें (WhatsApp number is 7972678203)</a>
-</header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Tools</a>
+    <a href="deals.html">Deals</a>
+    <a href="store.html">Store</a>
+  </nav>
 
-<div class="container">
-    <h2 class="section-title">हमारी प्रमुख सेवाएं और रेट लिस्ट</h2>
-    
-    <div class="grid">
-        <!-- Service 1 -->
-        <div class="card">
-            <div>
-                <h3>📱 मोबाइल हार्डवेयर और डिस्प्ले रिपेयरिंग</h3>
-                <div class="price-tag">शुरुआती शुल्क: ₹199 से</div>
-                <ul>
-                    <li>सभी स्मार्टफोन्स के फोल्डर/डिस्प्ले रिप्लेसमेंट</li>
-                    <li>चार्जिंग जैक, माइक और स्पीकर रिपेयर</li>
-                    <li>बैटरी रिप्लेसमेंट और सॉफ्टवेयर अपडेट</li>
-                    <li>तेज़ सर्विस और वारंटी के साथ पार्ट्स</li>
-                </ul>
-            </div>
-            <button class="book-btn" onclick="selectService('मोबाइल रिपेयरिंग')">रिपेयरिंग बुक करें</button>
-        </div>
+  <div class="container">
 
-        <!-- Service 2 -->
-        <div class="card" style="border-top-color: var(--gold);">
-            <div>
-                <h3>📚 होम ट्यूशन और स्टडी मेंटरशिप</h3>
-                <div class="price-tag">फीस: ₹500 / माह से शुरू</div>
-                <ul>
-                    <li>स्कूल और कॉलेज छात्रों के लिए कुरआन की तालीम</li>
-                    <li>उर्दू अरबी लिखना पढ़ना</li>
-                    <li>नमाज इस्लाम के हुक्मो की पहचान करना</li>
-                    <li>व्यक्तिगत ध्यान और नियमित टेस्ट</li>
-                </ul>
-            </div>
-            <button class="book-btn" onclick="selectService('होम ट्यूशन / कोचिंग')">एडमिशन के लिए पूछें</button>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="card" style="border-top-color: var(--whatsapp);">
-            <div>
-                <h3>💻 वेबसाइट डिज़ाइन और डिजिटल टूल्स</h3>
-                <div class="price-tag">पैकेज: ₹999 से शुरू</div>
-                <ul>
-                    <li>दुकान या बिज़नेस के लिए मोबाइल-फ्रेंडली वेबसाइट</li>
-                    <li>फ्री GitHub होस्टिंग सेटअप (कोई सालाना चार्ज नहीं)</li>
-                    <li>WhatsApp बुकिंग और गूगल मैप लोकेशन</li>
-                    <li>तेज़ लोडिंग और मॉडर्न डिज़ाइन</li>
-                </ul>
-            </div>
-            <button class="book-btn" onclick="selectService('वेबसाइट बनवानी है')">वेबसाइट ऑर्डर करें</button>
-        </div>
+    <!-- Book 1: Python Crash Course -->
+    <div class="book-card">
+      <div class="book-header">
+        <h2>1. Python Crash Course (Project-Based Introduction)</h2>
+        <span class="price-badge">₹40</span>
+      </div>
+      <div class="book-meta">Author: Eric Matthes | Pages: 562 | Format: PDF</div>
+      <p>Beginners ke liye Python programming seekhne ki behtareen kitab — isme Python ke basics se lekar Game Development, Data Visualization aur Django Web App projects tak sab kuch sikhaya gaya hai.</p>
+      <button class="buy-btn" onclick="openPayment('Python Crash Course PDF', 40)">Buy &amp; Download (₹40) 💳</button>
     </div>
 
-    <!-- Direct WhatsApp Booking Form -->
-    <div class="booking-box" id="booking">
-        <h2 style="text-align:center; margin-bottom:20px; color:var(--primary);">सीधे WhatsApp पर बुकिंग भेजें</h2>
-        <div class="form-group">
-            <label>आपका नाम:</label>
-            <input type="text" id="custName" placeholder="अपना नाम लिखें...">
-        </div>
-        <div class="form-group">
-            <label>सर्विस चुनें:</label>
-            <select id="serviceSelect">
-                <option value="मोबाइल रिपेयरिंग">मोबाइल रिपेयरिंग (Display/Hardware)</option>
-                <option value="होम ट्यूशन / कोचिंग">होम ट्यूशन / कोचिंग</option>
-                <option value="वेबसाइट बनवानी है">नई वेबसाइट बनवानी है</option>
-                <option value="अन्य पूछताछ">अन्य पूछताछ</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>समस्या या विवरण लिखें:</label>
-            <textarea id="custMsg" rows="3" placeholder="जैसे: मेरे फोन की स्क्रीन टूट गई है / मुझे ट्यूशन के बारे में जानना है..."></textarea>
-        </div>
-        <button class="cta-btn" style="width:100%; border:none; cursor:pointer;" onclick="sendToWhatsApp()">WhatsApp पर मैसेज भेजें 🚀</button>
+    <!-- Book 2: HTML & CSS The Complete Reference -->
+    <div class="book-card">
+      <div class="book-header">
+        <h2>2. HTML &amp; CSS: The Complete Reference (5th Edition)</h2>
+        <span class="price-badge">₹40</span>
+      </div>
+      <div class="book-meta">Author: Thomas A. Powell | Covers HTML5 | Format: PDF</div>
+      <p>Web designing aur modern websites banane ke liye complete guide — isme HTML5 tags, CSS styling aur professional web pages design karne ke saare niyam vistaar se sikhaye gaye hain.</p>
+      <button class="buy-btn" onclick="openPayment('HTML & CSS Complete Reference PDF', 40)">Buy &amp; Download (₹40) 💳</button>
     </div>
-</div>
 
-<footer>
-    <p>© 2026 Matin Nadaf | Tuljapur & Dharashiv | All Rights Reserved.</p>
-</footer>
+  </div>
 
-<script>
-    // यहाँ अपना 10 अंकों का मोबाइल नंबर 91 के साथ डालें (जैसे: 7972678203)
-    const MY_WHATSAPP_NUMBER = "7972678203"; 
+  <!-- UPI QR Payment Popup -->
+  <div id="payModal" class="modal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closePayment()">&times;</span>
+      <h3 id="modalBookTitle" style="margin: 0 0 5px; color: #1a252f;">Book Name</h3>
+      <p style="margin: 0 0 8px; font-size: 14px; color: #28a745; font-weight: bold;">Amount: ₹40 (Scan &amp; Pay)</p>
 
-    function selectService(serviceName) {
-        document.getElementById('serviceSelect').value = serviceName;
-        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      <!-- Automatic ₹40 UPI QR Code (Matin Nadaf) -->
+      <img id="qrImage" class="qr-img" src="" alt="UPI QR Code">
+
+      <div class="upi-box">
+        Name: Matin Nadaf<br>
+        UPI ID: matinnadaf1640@okicici
+      </div>
+
+      <a id="upiAppLink" href="#" class="upi-app-btn">📱 GPay / PhonePe / Paytm se ₹40 Pay Karein</a>
+
+      <input type="text" id="utrInput" class="utr-input" placeholder="Payment ke baad 12-digit UTR / Ref No. dalein">
+      <button class="whatsapp-btn" onclick="sendProof()">✅ Payment Verify &amp; PDF Paayein (WhatsApp)</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Matin Nadaf | Tuljapur &amp; Dharashiv
+  </footer>
+
+  <script>
+    let selectedBook = "";
+    let selectedAmount = 40;
+    const upiId = "matinnadaf1640@okicici";
+    const payeeName = "Matin Nadaf";
+    const whatsappNumber = "917972678203";
+
+    function openPayment(bookName, amount) {
+      selectedBook = bookName;
+      selectedAmount = amount;
+      document.getElementById("modalBookTitle").innerText = bookName;
+
+      const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(bookName)}`;
+      document.getElementById("upiAppLink").href = upiUrl;
+      document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+
+      document.getElementById("payModal").style.display = "flex";
     }
 
-    function sendToWhatsApp() {
-        const name = document.getElementBy
-      
+    function closePayment() {
+      document.getElementById("payModal").style.display = "none";
+    }
+
+    function sendProof() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (!utr) {
+        alert("Kripya pehle ₹40 payment karke apna 12-digit UTR / Transaction ID dalein.");
+        return;
+      }
+      const msg = `Hello Matin, maine "${selectedBook}" ke liye ₹${selectedAmount} UPI payment kar diya hai.\nUTR / Ref No: ${utr}\nKripya mujhe PDF bhej dein.`;
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
