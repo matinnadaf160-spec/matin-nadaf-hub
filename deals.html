@@ -1,56 +1,142 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Top Tech & Student Gadgets Deals</title>
-    <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; margin: 0; color: #0f172a; }
-        header { background: #ff9900; color: #111; padding: 25px; text-align: center; }
-        .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .product { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; border: 1px solid #e2e8f0; }
-        .tag { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
-        .product h3 { font-size: 1.15rem; margin: 12px 0 8px; }
-        .price { font-size: 1.3rem; font-weight: bold; color: #b12704; margin: 10px 0; }
-        .buy-btn { display: block; background: #ffd814; color: #0f1111; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; border: 1px solid #fcd200; margin-top: 15px; }
-        .buy-btn:hover { background: #f7ca00; }
-        .disclaimer { text-align: center; font-size: 0.85rem; color: #64748b; padding: 20px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Deals & Recommendations | Matin Nadaf</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #d1e0e5;
+    }
+    nav {
+      background: #1a252f;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .disclosure {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 10px 15px;
+      font-size: 13px;
+      color: #664d03;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .product-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #1a252f;
+    }
+    .product-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .buy-btn {
+      display: inline-block;
+      background-color: #ff9900;
+      color: #111;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .buy-btn:hover {
+      background-color: #e68a00;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #666;
+      margin-top: 30px;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>🔥 आज की बेस्ट टेक और स्टूडेंट डील्स</h1>
-    <p>चुनिंदा और सबसे किफायती गैजेट्स — सीधे Amazon/Flipkart ऑफर प्राइस पर</p>
-</header>
+  <header>
+    <h1>Best Tech Deals & Repair Tools</h1>
+    <p>चुनिंदा इलेक्ट्रॉनिक्स और मोबाइल रिपेयरिंग टूल्स — Matin Nadaf</p>
+  </header>
 
-<div class="container">
-    <div class="product">
-        <span class="tag">Best for DIY & Repair</span>
-        <h3>प्रोफेशनल माइक्रो सोल्डरिंग आयरन किट</h3>
-        <p>मोबाइल रिपेयरिंग और इलेक्ट्रॉनिक्स प्रोजेक्ट्स के लिए बेस्ट।</p>
-        <div class="price">₹499 <small style="text-decoration:line-through; color:#64748b;">₹1200</small></div>
-        <a href="https://www.amazon.in/boAt-Airdopes-Bluetooth-Wireless-Earphones/dp/B0FC2YFSN4?crid=1W4TIX2XY8O8O&dib=eyJ2IjoiMSJ9.sGhWb9YTVHiVUzDGBMGbaGB1KO4Tnv8UgKVtoegTxKi3i9rlROWlcYCxIkNGO_NBKfXUCO17oHWJPpXi3lVZQt8EL_QGcaGfm8t0wQYX-IgDWIMxiC1Srdkgn23jn_gtBd43KUm9YXeOuIM0aOhTqg843KbWzVgeGyEoAyXKgFEeJTPEoy_5YE262ypTYYZxZVdE25WW6mjfrjyYBlC2u3jpNHeu-YCXxpPdCC5g7o8.U4QCFtGePZRCn7WPV6Wkw-DiG1KeU2Bhz7cS7vwOEX4&dib_tag=se&keywords=ear%2Bbuds%2Bwireless&qid=1796406853&sprefix=Ear%2Caps%2C1012&sr=8-8&th=1&linkCode=ll2&tag=matinnadaf-21&linkId=2f5adfdd4ce2b6604274e83c6356c386&ref_=as_li_ss_tl" target="_blank" class="buy-btn">Amazon पर ऑफर देखें 🛒</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Tools</a>
+    <a href="deals.html">Deals</a>
+    <a href="store.html">Store</a>
+  </nav>
+
+  <div class="container">
+    <div class="disclosure">
+      <strong>Disclosure:</strong> इस पेज पर दिए गए कुछ लिंक Amazon Affiliate लिंक हैं। यदि आप इनसे खरीदारी करते हैं, तो बिना किसी अतिरिक्त कीमत के हमें छोटा कमीशन मिल सकता है।
     </div>
 
-    <div class="product">
-        <span class="tag">Student Choice</span>
-        <h3>वायरलेस नेकबैंड (40 घंटे बैटरी बैकअप)</h3>
-        <p>ऑनलाइन क्लास और म्यूजिक के लिए क्लियर साउंड क्वालिटी।</p>
-        <div class="price">₹1000 <small style="text-decoration:line-through; color:#64748b;">₹1,999</small></div>
-        <a href=" https://www.amazon.in/boAt-Airdopes-Immersive-Hearables-Assistant/dp/B0GXBG2MNF?crid=1W4TIX2XY8O8O&dib=eyJ2IjoiMSJ9.sGhWb9YTVHiVUzDGBMGbaGB1KO4Tnv8UgKVtoegTxKi3i9rlROWlcYCxIkNGO_NBKfXUCO17oHWJPpXi3lVZQt8EL_QGcaGfm8t0wQYX-IgDWIMxiC1Srdkgn23jn_gtBd43KUm9YXeOuIM0aOhTqg843KbWzVgeGyEoAyXKgFEeJTPEoy_5YE262ypTYYZxZVdE25WW6mjfrjyYBlC2u3jpNHeu-YCXxpPdCC5g7o8.U4QCFtGePZRCn7WPV6Wkw-DiG1KeU2Bhz7cS7vwOEX4&dib_tag=se&keywords=ear%2Bbuds%2Bwireless&qid=1796406853&sprefix=Ear%2Caps%2C1012&sr=8-1-spons&aref=fZRt1iAzLN&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&linkCode=ll2&tag=matinnadaf-21&linkId=7ee88c27c715b9e158e62d40567a19c3&ref_=as_li_ss_tl target=_blank" class="buy-btn">Amazon पर ऑफर देखें 🛒</a>
+    <!-- Product 1: Micro Soldering Station -->
+    <div class="product-card">
+      <h2>1. Micro Soldering Station (Compact Electronics Repair)</h2>
+      <p>मोबाइल रिपेयरिंग, चार्जिंग जैक और छोटे इलेक्ट्रॉनिक्स सर्किट के सटीक काम के लिए कॉम्पैक्ट माइक्रो सोल्डरिंग स्टेशन।</p>
+      <a href="https://www.amazon.in/Micro-Soldering-Station-Compact-Electronics/dp/B0GXKQGGHZ?crid=A1MEKYIPOISN&dib=eyJ2IjoiMSJ9.kGnooEIqhQ0qsetinzyUYv0kR1MThcF6EDkqBEcdA7UVviwqOkQktM1eiQehSrLGhhpIiWyVdL1TlyVmxL8TMXMWvjSFt95USMMlnX_Zsx90d1bQ6YbFDaB8pYUFdNOg-Yejb6AV3CHqRkMfzFWd7I9_vCldtI1teQVEG7c4g8ugJ638e1yoDpf8xTVKwtC1Iprh5EaVW39qQ4DsomeEtK4GpEp6zt45X0wZjxZ0J0IJB6_twAu7RGQyDjc_R9qh_SVqOWVpSchq29M52PUntALFs6KxeY65LRgUYQdztvE.LtdY7nNBJmeU4xsF0dZnaDmghy6qGSC6x8z_edFCZzQ&dib_tag=se&keywords=micro+soldering+iron&qid=1796408064&sprefix=Micro+sol%2Caps%2C413&sr=8-10&linkCode=ll2&tag=matinnadaf-21&linkId=70467023c76b09dbe4abf6fbab27dd51&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="buy-btn">Amazon पर ऑफर देखें 🛒</a>
     </div>
 
-    <div class="product">
-        <span class="tag">Top Rated</span>
-        <h3>मोबाइल रिपेयरिंग स्क्रूड्राइवर टूल किट</h3>
-        <p>सभी स्मार्टफोन खोलने के लिए 32-इन-1 मैग्नेटिक बिट्स।</p>
-        <div class="price">₹1500 <small style="text-decoration:line-through; color:#64748b;">₹799</small></div>
-        <a href="  " target="https://www.amazon.in/Micro-Soldering-Station-Compact-Electronics/dp/B0GXKQGGHZ?crid=A1MEKYIPOISN&dib=eyJ2IjoiMSJ9.kGnooEIqhQ0qsetinzyUYv0kR1MThcF6EDkqBEcdA7UVviwqOkQktM1eiQehSrLGhhpIiWyVdL1TlyVmxL8TMXMWvjSFt95USMMlnX_Zsx90d1bQ6YbFDaB8pYUFdNOg-Yejb6AV3CHqRkMfzFWd7I9_vCldtI1teQVEG7c4g8ugJ638e1yoDpf8xTVKwtC1Iprh5EaVW39qQ4DsomeEtK4GpEp6zt45X0wZjxZ0J0IJB6_twAu7RGQyDjc_R9qh_SVqOWVpSchq29M52PUntALFs6KxeY65LRgUYQdztvE.LtdY7nNBJmeU4xsF0dZnaDmghy6qGSC6x8z_edFCZzQ&dib_tag=se&keywords=micro+soldering+iron&qid=1796408064&sprefix=Micro+sol%2Caps%2C413&sr=8-10&linkCode=ll2&tag=matinnadaf-21&linkId=8c469b31ddaa2805edc1bc7c1a880f38&ref_=as_li_ss_tl</a>
+    <!-- Product 2: Precision Mobile Repair Screwdriver Toolkit -->
+    <div class="product-card">
+      <h2>2. Precision Mobile Repair Screwdriver Toolkit</h2>
+      <p>स्मार्टफोन खोलने और रिपेयर करने के लिए मैग्नेटिक बिट्स वाला मल्टी-पर्पस स्क्रूड्राइवर सेट।</p>
+      <a href="https://www.amazon.in/Multi-Purpose-Screwdriver-Precision-Magnetic-Electronics/dp/B0HRRRKRMC?crid=2W1ORWS59KGQH&dib=eyJ2IjoiMSJ9.jyRQ7pru93KJqTK4QXuB48nFQJ-0oxzk6cEPPIza05yldGknqDZ4-3j6I8IIB6QII5eIlpER-qPpd6ANoh2N7a9ug0JJZhyF7SMxk6t4TLeBndP1XLH-_wsP57oGTMBzgt00WeR99fLchH6qRhCq4fvJ7RUCRu1x-VfOFKPHd0nrU6jDCrujudXRnHNrfvzhHli-cKzY9ICov9j2fidU5K3e8_kHy86m1-ItvcuipGja8s3606JDQr6OusFWmViScmUW6D8bOdfI1-MBIhDlshKMf6tRQV5G3vZUoMHC11E.Ex68Im4_iR43r3_ZW3Mk8OIoFbFNJ7qWPL1Q3gB6roM&dib_tag=se&keywords=mobile%2Bscrew%2Bdriver%2Bset&qid=1796408511&sprefix=Mobile%2Bsc%2Caps%2C474&sr=8-14-spons&aref=iwSdt4rvlX&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1&linkCode=ll2&tag=matinnadaf-21&linkId=a9159ae89ac1788c125d1822516bd8ba&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="buy-btn">Amazon पर ऑफर देखें 🛒</a>
     </div>
-</div>
 
-<p class="disclaimer">*नोट: इस पेज पर दिए गए लिंक एफिलिएट लिंक हैं। खरीदारी करने पर आपको कोई अतिरिक्त शुल्क नहीं देना होगा।</p>
+    <!-- Product 3: Fire-Boltt Wireless Bluetooth Earphones -->
+    <div class="product-card">
+      <h2>3. Fire-Boltt Wireless Bluetooth Earphones (Long Playtime)</h2>
+      <p>छात्रों और रोज़मर्रा के इस्तेमाल के लिए लंबी बैटरी बैकअप, वॉटरप्रूफ डिज़ाइन और साफ़ साउंड वाले वायरलेस ईयरफोन।</p>
+      <a href="https://www.amazon.in/Fire-Boltt-Wireless-Bluetooth-Playtime-Waterproof/dp/B0FVS636MJ?crid=2F91WNBH6N9TL&dib=eyJ2IjoiMSJ9.pW6D6l6ATCQ4M7WfZEI_hHofhbgRLx7zmoX6hMSnzdcfMyH3XKeFkmdWDbbEHckzrxvlWTxGqBj8S70lmZ6j9n1Gi6sP5tEAZnvTOIHqhG2NRrKpbCi6RqvNMJR_E0rtQrW7KdQGvC-be2qE1q0t2HUfZOq0OCNc4ShXCjKws8fxKf3-QqQ5oHGS3OP3oTGHAU3_do0oiuzFafhr16wSAqY7yNr1rpJbgFkdsw1bdes.5rLGeVVtRSjqzQP2eQPthOD7tu1sD-Q0YoKhVGpsooA&dib_tag=se&keywords=wireless%2Bearphones&qid=1796408592&sprefix=wireless%2B%2Caps%2C721&sr=8-6-spons&aref=Uo7vFgPhlo&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1&linkCode=ll2&tag=matinnadaf-21&linkId=40ca821d35dbcfa82e759912a2a02b13&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="buy-btn">Amazon पर ऑफर देखें 🛒</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Matin Nadaf | Tuljapur & Dharashiv
+  </footer>
 
 </body>
 </html>
