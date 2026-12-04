@@ -289,4 +289,296 @@
   </script>
 
 </body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Books & Study Store | Matin Nadaf</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #dce6f7;
+    }
+    nav {
+      background: #1a252f;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .book-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 5px solid #2a5298;
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .book-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #1a252f;
+    }
+    .price-badge {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .book-meta {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .book-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+    .buy-btn {
+      display: inline-block;
+      background-color: #28a745;
+      color: #ffffff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .buy-btn:hover {
+      background-color: #218838;
+    }
+
+    /* Payment Modal (QR Popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.65);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 14px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #666;
+      font-weight: bold;
+    }
+    .qr-img {
+      width: 200px;
+      height: 200px;
+      margin: 10px auto;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .upi-box {
+      background: #f1f3f5;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #1a252f;
+    }
+    .upi-app-btn {
+      display: block;
+      background: #1a73e8;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .utr-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .whatsapp-btn {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #666;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Digital E-Books &amp; Notes Store</h1>
+    <p>Coding, Study Material aur Useful PDFs — Matin Nadaf</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Tools</a>
+    <a href="deals.html">Deals</a>
+    <a href="store.html">Store</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Book 1: Python Crash Course -->
+    <div class="book-card">
+      <div class="book-header">
+        <h2>1. Python Crash Course (Project-Based Introduction)</h2>
+        <span class="price-badge">₹40</span>
+      </div>
+      <div class="book-meta">Author: Eric Matthes | Pages: 562 | Format: PDF</div>
+      <p>Beginners ke liye Python programming seekhne ki behtareen kitab — isme Python ke basics se lekar Game Development, Data Visualization aur Django Web App projects tak sab kuch sikhaya gaya hai.</p>
+      <button class="buy-btn" onclick="openPayment('Python Crash Course PDF', 40)">Buy &amp; Download (₹40) 💳</button>
+    </div>
+
+    <!-- Book 2: HTML & CSS The Complete Reference -->
+    <div class="book-card">
+      <div class="book-header">
+        <h2>2. HTML &amp; CSS: The Complete Reference (5th Edition)</h2>
+        <span class="price-badge">₹40</span>
+      </div>
+      <div class="book-meta">Author: Thomas A. Powell | Covers HTML5 | Format: PDF</div>
+      <p>Web designing aur modern websites banane ke liye complete guide — isme HTML5 tags, CSS styling aur professional web pages design karne ke saare niyam vistaar se sikhaye gaye hain.</p>
+      <button class="buy-btn" onclick="openPayment('HTML & CSS Complete Reference PDF', 40)">Buy &amp; Download (₹40) 💳</button>
+    </div>
+
+  </div>
+
+  <!-- UPI QR Payment Popup -->
+  <div id="payModal" class="modal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closePayment()">&times;</span>
+      <h3 id="modalBookTitle" style="margin: 0 0 5px; color: #1a252f;">Book Name</h3>
+      <p style="margin: 0 0 8px; font-size: 14px; color: #28a745; font-weight: bold;">Amount: ₹40 (Scan &amp; Pay)</p>
+
+      <!-- Automatic ₹40 UPI QR Code (Matin Nadaf) -->
+      <img id="qrImage" class="qr-img" src="" alt="UPI QR Code">
+
+      <div class="upi-box">
+        Name: Matin Nadaf<br>
+        UPI ID: matinnadaf1640@okicici
+      </div>
+
+      <a id="upiAppLink" href="#" class="upi-app-btn">📱 GPay / PhonePe / Paytm se ₹40 Pay Karein</a>
+
+      <input type="text" id="utrInput" class="utr-input" placeholder="Payment ke baad 12-digit UTR / Ref No. dalein">
+      <button class="whatsapp-btn" onclick="sendProof()">✅ Payment Verify &amp; PDF Paayein (WhatsApp)</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Matin Nadaf | Tuljapur &amp; Dharashiv
+  </footer>
+
+  <script>
+    let selectedBook = "";
+    let selectedAmount = 40;
+    const upiId = "matinnadaf1640@okicici";
+    const payeeName = "Matin Nadaf";
+    const whatsappNumber = "917972678203";
+
+    function openPayment(bookName, amount) {
+      selectedBook = bookName;
+      selectedAmount = amount;
+      document.getElementById("modalBookTitle").innerText = bookName;
+
+      const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(bookName)}`;
+      document.getElementById("upiAppLink").href = upiUrl;
+      document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+
+      document.getElementById("payModal").style.display = "flex";
+    }
+
+    function closePayment() {
+      document.getElementById("payModal").style.display = "none";
+    }
+
+    function sendProof() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (!utr) {
+        alert("Kripya pehle ₹40 payment karke apna 12-digit UTR / Transaction ID dalein.");
+        return;
+      }
+      const msg = `Hello Matin, maine "${selectedBook}" ke liye ₹${selectedAmount} UPI payment kar diya hai.\nUTR / Ref No: ${utr}\nKripya mujhe PDF bhej dein.`;
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+
+</body>
 </html>
+
